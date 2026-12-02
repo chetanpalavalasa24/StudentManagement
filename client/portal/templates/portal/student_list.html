@@ -1,0 +1,28 @@
+{% extends "portal/base.html" %}{% load static %}
+{% block title %}Students{% endblock %}
+{% block heading %}Students{% endblock %}
+{% block subheading %}Search, filter and manage student records{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{% url 'student-add' %}">+ Register student</a>{% endblock %}
+{% block content %}
+<section class="panel">
+  <form class="toolbar" id="filters" role="search" onsubmit="return false">
+    <div class="field grow"><label for="search">Search by name or roll number</label>
+      <input type="search" id="search" placeholder="e.g. Asha or CSE2201" autocomplete="off"></div>
+    <div class="field"><label for="departmentFilter">Department</label>
+      <select id="departmentFilter"><option value="">All departments</option></select></div>
+    <div class="field"><label for="statusFilter">Status</label>
+      <select id="statusFilter"><option value="">All statuses</option><option>Active</option><option>Inactive</option><option>Graduated</option></select></div>
+    <button type="button" class="btn btn-light" id="clearFilters">Clear</button>
+  </form>
+  <div id="listState"></div>
+  <div class="table-wrap">
+    <table class="table" id="studentTable" hidden>
+      <caption class="sr-only">Students</caption>
+      <thead><tr><th scope="col">Roll no.</th><th scope="col">Name</th><th scope="col">Email</th><th scope="col">Phone</th><th scope="col">Department</th><th scope="col">Course</th><th scope="col" class="num">%</th><th scope="col">Admitted</th><th scope="col">Status</th><th scope="col" class="actions-col">Actions</th></tr></thead>
+      <tbody id="studentBody"></tbody>
+    </table>
+  </div>
+  <p class="muted result-count" id="resultCount" aria-live="polite"></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/students.js' %}"></script>{% endblock %}

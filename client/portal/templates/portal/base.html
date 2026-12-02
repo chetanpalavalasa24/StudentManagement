@@ -1,0 +1,68 @@
+{% load static %}<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Dashboard{% endblock %} · Campus Registry</title>
+  <link rel="stylesheet" href="{% static 'css/app.css' %}">
+</head>
+<body data-page="{{ active }}">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="shell">
+    <aside class="sidebar" id="sidebar" aria-label="Main navigation">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">CR</span>
+        <span class="brand-text">Campus Registry<small>Students &amp; departments</small></span>
+      </div>
+      <nav class="nav">
+        <a href="{% url 'dashboard' %}" class="nav-link {% if active == 'dashboard' %}is-active{% endif %}" {% if active == 'dashboard' %}aria-current="page"{% endif %}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 13h8V3H3zm0 8h8v-6H3zm10 0h8V11h-8zm0-18v6h8V3z"/></svg>Dashboard</a>
+        <a href="{% url 'department-list' %}" class="nav-link {% if active == 'departments' %}is-active{% endif %}" {% if active == 'departments' %}aria-current="page"{% endif %}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2 8l10 5 8-4v6h2V8zM6 13.2v3.5c0 1.5 2.7 3.3 6 3.3s6-1.8 6-3.3v-3.5l-6 3z"/></svg>Departments</a>
+        <a href="{% url 'student-list' %}" class="nav-link {% if active == 'students' %}is-active{% endif %}" {% if active == 'students' %}aria-current="page"{% endif %}>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 12a5 5 0 1 0-5-5 5 5 0 0 0 5 5zm0 2c-3.3 0-10 1.700-10 5v3h20v-3c0-3.300-6.700-5-10-5z"/></svg>Students</a>
+      </nav>
+      <div class="sidebar-foot">
+        <a class="btn btn-teal btn-block" href="{% url 'student-add' %}">+ Register student</a>
+        <a class="btn btn-ghost-light btn-block" href="{% url 'department-add' %}">+ Add department</a>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <button class="icon-btn menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+        </button>
+        <div class="topbar-title">
+          <h1>{% block heading %}{% endblock %}</h1>
+          <p class="muted">{% block subheading %}{% endblock %}</p>
+        </div>
+        <div class="topbar-actions">{% block actions %}{% endblock %}</div>
+      </header>
+      <main id="main" class="content" tabindex="-1">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <div class="toasts" id="toasts" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="confirmModal" hidden>
+    <div class="modal-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">Please confirm</h2>
+      <p id="confirmText"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-light" id="confirmCancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirmOk">Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.APP_CONFIG = { apiBase: "{{ API_BASE_URL|escapejs }}", pk: {{ pk|default:"null" }} };
+  </script>
+  <script src="{% static 'js/api.js' %}"></script>
+  <script src="{% static 'js/ui.js' %}"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

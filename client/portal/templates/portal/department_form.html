@@ -1,0 +1,54 @@
+{% extends "portal/base.html" %}{% load static %}
+{% block title %}Department{% endblock %}
+{% block heading %}<span id="formHeading">Add department</span>{% endblock %}
+{% block subheading %}Fields marked * are required{% endblock %}
+{% block content %}
+<div id="formState"></div>
+<form id="deptForm" class="panel form" novalidate hidden>
+  <div class="alert alert-error" id="formAlert" role="alert" hidden></div>
+  <fieldset>
+    <legend>Department details</legend>
+    <div class="form-grid">
+      <div class="field"><label for="department_name">Department name *</label>
+        <input id="department_name" name="department_name" maxlength="100" required aria-describedby="err-department_name">
+        <p class="error" id="err-department_name" data-error-for="department_name"></p></div>
+      <div class="field"><label for="department_code">Department code *</label>
+        <input id="department_code" name="department_code" maxlength="10" required style="text-transform:uppercase" aria-describedby="hint-code err-department_code">
+        <p class="hint" id="hint-code">Up to 10 characters, saved in uppercase.</p>
+        <p class="error" id="err-department_code" data-error-for="department_code"></p></div>
+      <div class="field span-2"><label for="description">Description</label>
+        <textarea id="description" name="description" rows="3"></textarea>
+        <p class="error" data-error-for="description"></p></div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Head of department &amp; contact</legend>
+    <div class="form-grid">
+      <div class="field"><label for="hod_name">HOD name *</label>
+        <input id="hod_name" name="hod_name" maxlength="100" required>
+        <p class="error" data-error-for="hod_name"></p></div>
+      <div class="field"><label for="email">Email *</label>
+        <input id="email" name="email" type="email" required data-rule="email">
+        <p class="error" data-error-for="email"></p></div>
+      <div class="field"><label for="contact_number">Contact number *</label>
+        <input id="contact_number" name="contact_number" inputmode="numeric" maxlength="10" required data-rule="phone10" aria-describedby="hint-phone">
+        <p class="hint" id="hint-phone">Exactly 10 digits.</p>
+        <p class="error" data-error-for="contact_number"></p></div>
+      <div class="field"><label for="established_date">Established date *</label>
+        <input id="established_date" name="established_date" type="date" required data-rule="pastdate">
+        <p class="error" data-error-for="established_date"></p></div>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Status</legend>
+    <label class="check"><input type="checkbox" id="is_active" name="is_active" checked> Active department
+      <span class="hint">Only active departments can receive new admissions or transfers.</span></label>
+    <p class="error" data-error-for="is_active"></p>
+  </fieldset>
+  <div class="form-actions">
+    <button type="submit" class="btn btn-primary" id="saveBtn">Save department</button>
+    <a class="btn btn-light" href="{% url 'department-list' %}" id="cancelBtn">Cancel</a>
+  </div>
+</form>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/department-form.js' %}"></script>{% endblock %}

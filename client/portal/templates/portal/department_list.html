@@ -1,0 +1,26 @@
+{% extends "portal/base.html" %}{% load static %}
+{% block title %}Departments{% endblock %}
+{% block heading %}Departments{% endblock %}
+{% block subheading %}Create, review and maintain academic departments{% endblock %}
+{% block actions %}<a class="btn btn-primary" href="{% url 'department-add' %}">+ Add department</a>{% endblock %}
+{% block content %}
+<section class="panel">
+  <form class="toolbar" id="filters" role="search" onsubmit="return false">
+    <div class="field grow"><label for="search">Search by name or code</label>
+      <input type="search" id="search" placeholder="e.g. Computer or CSE" autocomplete="off"></div>
+    <div class="field"><label for="statusFilter">Status</label>
+      <select id="statusFilter"><option value="">All departments</option><option value="true">Active</option><option value="false">Inactive</option></select></div>
+    <button type="button" class="btn btn-light" id="clearFilters">Clear</button>
+  </form>
+  <div id="listState"></div>
+  <div class="table-wrap">
+    <table class="table" id="deptTable" hidden>
+      <caption class="sr-only">Departments</caption>
+      <thead><tr><th scope="col">Code</th><th scope="col">Department</th><th scope="col">HOD</th><th scope="col">Email</th><th scope="col">Contact</th><th scope="col" class="num">Students</th><th scope="col">Status</th><th scope="col" class="actions-col">Actions</th></tr></thead>
+      <tbody id="deptBody"></tbody>
+    </table>
+  </div>
+  <p class="muted result-count" id="resultCount" aria-live="polite"></p>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/departments.js' %}"></script>{% endblock %}

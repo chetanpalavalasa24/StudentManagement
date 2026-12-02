@@ -1,0 +1,29 @@
+{% extends "portal/base.html" %}{% load static %}
+{% block title %}Department{% endblock %}
+{% block heading %}<span id="detailHeading">Department</span>{% endblock %}
+{% block subheading %}Department profile and enrolled students{% endblock %}
+{% block actions %}
+  <a class="btn btn-light" href="{% url 'department-list' %}">Back to list</a>
+  <a class="btn btn-primary" id="editLink" href="#" hidden>Edit</a>
+  <button class="btn btn-danger" id="deleteBtn" type="button" hidden>Delete</button>
+{% endblock %}
+{% block content %}
+<div id="detailState"></div>
+<div id="detailBody" hidden>
+  <section class="panel">
+    <div class="panel-head"><h2 id="deptTitle"></h2><span id="deptStatus"></span></div>
+    <dl class="details" id="deptDetails"></dl>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>Students in this department</h2><a class="btn btn-teal btn-sm" href="{% url 'student-add' %}">+ Register student</a></div>
+    <div id="studentsState"></div>
+    <div class="table-wrap">
+      <table class="table" id="studentsTable" hidden>
+        <thead><tr><th scope="col">Roll no.</th><th scope="col">Name</th><th scope="col">Course</th><th scope="col" class="num">Percentage</th><th scope="col">Status</th></tr></thead>
+        <tbody id="studentsBody"></tbody>
+      </table>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/department-detail.js' %}"></script>{% endblock %}

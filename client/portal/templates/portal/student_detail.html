@@ -1,0 +1,30 @@
+{% extends "portal/base.html" %}{% load static %}
+{% block title %}Student profile{% endblock %}
+{% block heading %}<span id="detailHeading">Student profile</span>{% endblock %}
+{% block subheading %}Profile, department and transfer{% endblock %}
+{% block actions %}
+  <a class="btn btn-light" href="{% url 'student-list' %}">Back to list</a>
+  <a class="btn btn-primary" id="editLink" href="#" hidden>Edit</a>
+  <button class="btn btn-danger" id="deleteBtn" type="button" hidden>Delete</button>
+{% endblock %}
+{% block content %}
+<div id="detailState"></div>
+<div id="detailBody" hidden>
+  <section class="panel">
+    <div class="panel-head"><h2 id="studentTitle"></h2><span id="studentStatus"></span></div>
+    <dl class="details" id="studentDetails"></dl>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>Department</h2></div>
+    <div id="deptCard"></div>
+    <div class="alert alert-warn" id="inactiveWarn" hidden></div>
+    <form class="toolbar" id="transferForm" novalidate>
+      <div class="field grow"><label for="transferTo">Transfer to another active department</label>
+        <select id="transferTo" name="department" required><option value="">Loading…</option></select>
+        <p class="error" data-error-for="department" id="transferError"></p></div>
+      <button class="btn btn-teal" type="submit" id="transferBtn">Transfer student</button>
+    </form>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/student-detail.js' %}"></script>{% endblock %}

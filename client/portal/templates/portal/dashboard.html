@@ -1,0 +1,38 @@
+{% extends "portal/base.html" %}{% load static %}
+{% block title %}Dashboard{% endblock %}
+{% block heading %}Dashboard{% endblock %}
+{% block subheading %}Live figures from the registry API{% endblock %}
+{% block actions %}
+  <a class="btn btn-primary" href="{% url 'student-add' %}">+ Register student</a>
+  <a class="btn btn-light" href="{% url 'department-add' %}">+ Add department</a>
+{% endblock %}
+{% block content %}
+<div id="dashState"></div>
+<section class="kpis" id="kpis" aria-label="Key figures" hidden>
+  <a class="kpi kpi-navy" href="{% url 'department-list' %}"><span class="kpi-label">Total departments</span><strong id="kpiDepartments">–</strong><span class="kpi-note" id="kpiDepartmentsNote"></span></a>
+  <a class="kpi kpi-blue" href="{% url 'student-list' %}"><span class="kpi-label">Total students</span><strong id="kpiStudents">–</strong><span class="kpi-note" id="kpiStudentsNote"></span></a>
+  <a class="kpi kpi-teal" href="{% url 'student-list' %}?status=Active"><span class="kpi-label">Active students</span><strong id="kpiActive">–</strong><span class="kpi-note">Currently enrolled</span></a>
+  <a class="kpi kpi-slate" href="{% url 'student-list' %}?status=Inactive"><span class="kpi-label">Inactive students</span><strong id="kpiInactive">–</strong><span class="kpi-note">Not currently enrolled</span></a>
+</section>
+
+<div class="grid-2" id="dashGrid" hidden>
+  <section class="panel">
+    <div class="panel-head"><h2>Students by department</h2><a class="link" href="{% url 'department-list' %}">Manage departments</a></div>
+    <div id="deptBars" class="bars"></div>
+  </section>
+  <section class="panel">
+    <div class="panel-head"><h2>Department summary</h2></div>
+    <div class="table-wrap">
+      <table class="table" aria-label="Department-wise student counts">
+        <thead><tr><th scope="col">Department</th><th scope="col">Code</th><th scope="col" class="num">Students</th><th scope="col">Status</th></tr></thead>
+        <tbody id="deptRows"></tbody>
+      </table>
+    </div>
+    <div class="panel-foot">
+      <a class="btn btn-light btn-sm" href="{% url 'department-list' %}">Department management</a>
+      <a class="btn btn-light btn-sm" href="{% url 'student-list' %}">Student management</a>
+    </div>
+  </section>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{% static 'js/dashboard.js' %}"></script>{% endblock %}
