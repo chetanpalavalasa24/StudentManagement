@@ -28,8 +28,10 @@
     html, body { min-height: 100%; }
     body {
       margin: 0;
-      background: #f8fafc;
-      color: var(--ink);
+      background:
+        radial-gradient(circle at 85% 0, rgba(59,130,246,.10), transparent 28rem),
+        #0b1220;
+      color: #e5edf7;
       font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
       line-height: 1.55;
     }
@@ -91,15 +93,15 @@
       border: 0;
       padding: 8px 0;
     }
-    .breadcrumb a { color: var(--blue-600); font-weight: 600; }
+    .breadcrumb a { color: #93b4fa; font-weight: 600; }
     .breadcrumb > li + li::before { color: #94a3b8; }
     #content { padding-bottom: 48px; }
     .region { overflow: hidden; margin-bottom: 14px; }
     .content-main {
-      background: #fff;
-      border: 1px solid var(--line);
+      background: #151e2d;
+      border: 1px solid #263449;
       border-radius: 14px;
-      box-shadow: 0 12px 32px rgba(15, 23, 42, .06);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, .24);
       padding: 24px;
       overflow: hidden;
     }
@@ -107,25 +109,25 @@
       border: 0;
       margin: 0 0 10px;
       padding: 0 0 14px;
-      border-bottom: 1px solid var(--line);
+      border-bottom: 1px solid #263449;
     }
     .page-header h1 {
       margin: 0;
-      color: var(--slate-950);
+      color: #f1f5f9;
       font-size: 26px;
       font-weight: 700;
       letter-spacing: -.02em;
     }
     .request-info pre, .response-info pre {
-      border: 1px solid var(--line);
+      border: 1px solid #263449;
       border-radius: 10px;
-      background: #f8fafc;
-      color: var(--ink);
+      background: #101827;
+      color: #dbeafe;
       padding: 14px;
       box-shadow: none;
     }
     .request-info pre { margin-top: 18px; }
-    .response-info pre { background: #0f172a; color: #dbeafe; border: 0; }
+    .response-info pre {     background: #080d17; color: #dbeafe; border: 1px solid #263449; }
     .response-info pre .lit { color: #a7f3d0; }
     .response-info pre .meta { color: #93c5fd; }
     .btn {
@@ -143,15 +145,17 @@
       border-color: #1d4ed8;
     }
     .btn-danger { background: #dc2626; border-color: #dc2626; }
-    .btn-default { background: #fff; border-color: #cbd5e1; color: var(--slate-700); }
+    .btn-default { background: #1b2638; border-color: #384860; color: #dbeafe; }
     .well {
-      background: #f8fafc;
-      border: 1px solid var(--line);
+      background: #101827;
+      border: 1px solid #263449;
       border-radius: 12px;
       box-shadow: none;
     }
     input, select, textarea {
-      border: 1px solid #cbd5e1 !important;
+      border: 1px solid #384860 !important;
+      background: #101827 !important;
+      color: #e5edf7 !important;
       border-radius: 8px !important;
       box-shadow: none !important;
     }
