@@ -1,0 +1,191 @@
+{% extends "rest_framework/base.html" %}
+{% load static i18n rest_framework %}
+
+{% block meta %}
+  {{ block.super }}
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+{% endblock %}
+
+{% block title %}{% if name %}{{ name }}{% else %}Campus Registry API{% endif %} · Campus Registry{% endblock %}
+
+{% block style %}
+  <link rel="stylesheet" type="text/css" href="{% static 'rest_framework/css/bootstrap.min.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'rest_framework/css/bootstrap-tweaks.css' %}">
+  <link rel="stylesheet" type="text/css" href="{% static 'rest_framework/css/prettify.css' %}">
+  <style>
+    :root {
+      --slate-950: #0f172a;
+      --slate-800: #1e293b;
+      --slate-700: #334155;
+      --blue-600: #2563eb;
+      --blue-500: #3b82f6;
+      --cyan-500: #06b6d4;
+      --emerald-600: #059669;
+      --ink: #1e293b;
+      --muted: #64748b;
+      --line: #e2e8f0;
+    }
+    html, body { min-height: 100%; }
+    body {
+      margin: 0;
+      background: #f8fafc;
+      color: var(--ink);
+      font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+      line-height: 1.55;
+    }
+    .wrapper { min-height: 100vh; }
+    .api-topbar {
+      min-height: 68px;
+      background: linear-gradient(120deg, var(--slate-950), #172033);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, .16);
+      display: flex;
+      align-items: center;
+    }
+    .api-topbar-inner {
+      width: min(1180px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .api-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      letter-spacing: -.01em;
+    }
+    .api-brand:hover, .api-brand:focus { color: #fff; text-decoration: none; }
+    .api-brand-mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--blue-500), var(--cyan-500));
+      color: #fff;
+      font-size: 13px;
+      box-shadow: 0 8px 18px rgba(59, 130, 246, .24);
+    }
+    .api-brand small {
+      display: block;
+      color: #94a3b8;
+      font-size: 12px;
+      font-weight: 500;
+      margin-top: 1px;
+    }
+    .api-actions { display: flex; align-items: center; gap: 10px; }
+    .api-actions a {
+      color: #dbeafe;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .api-actions a:hover { color: #fff; }
+    .container { width: min(1180px, calc(100% - 32px)); max-width: none; }
+    .breadcrumb {
+      margin: 22px 0 14px;
+      background: transparent;
+      border: 0;
+      padding: 8px 0;
+    }
+    .breadcrumb a { color: var(--blue-600); font-weight: 600; }
+    .breadcrumb > li + li::before { color: #94a3b8; }
+    #content { padding-bottom: 48px; }
+    .region { overflow: hidden; margin-bottom: 14px; }
+    .content-main {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      box-shadow: 0 12px 32px rgba(15, 23, 42, .06);
+      padding: 24px;
+      overflow: hidden;
+    }
+    .page-header {
+      border: 0;
+      margin: 0 0 10px;
+      padding: 0 0 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .page-header h1 {
+      margin: 0;
+      color: var(--slate-950);
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -.02em;
+    }
+    .request-info pre, .response-info pre {
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #f8fafc;
+      color: var(--ink);
+      padding: 14px;
+      box-shadow: none;
+    }
+    .request-info pre { margin-top: 18px; }
+    .response-info pre { background: #0f172a; color: #dbeafe; border: 0; }
+    .response-info pre .lit { color: #a7f3d0; }
+    .response-info pre .meta { color: #93c5fd; }
+    .btn {
+      border-radius: 8px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      box-shadow: none;
+    }
+    .btn-primary {
+      background: var(--blue-600);
+      border-color: var(--blue-600);
+    }
+    .btn-primary:hover, .btn-primary:focus {
+      background: #1d4ed8;
+      border-color: #1d4ed8;
+    }
+    .btn-danger { background: #dc2626; border-color: #dc2626; }
+    .btn-default { background: #fff; border-color: #cbd5e1; color: var(--slate-700); }
+    .well {
+      background: #f8fafc;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      box-shadow: none;
+    }
+    input, select, textarea {
+      border: 1px solid #cbd5e1 !important;
+      border-radius: 8px !important;
+      box-shadow: none !important;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--blue-500) !important;
+      box-shadow: 0 0 0 3px rgba(59,130,246,.14) !important;
+    }
+    .form-actions { border-top: 1px solid var(--line); padding-top: 16px; }
+    @media (max-width: 640px) {
+      .api-topbar-inner, .container { width: calc(100% - 24px); }
+      .api-brand small { display: none; }
+      .content-main { padding: 16px; border-radius: 10px; }
+      .page-header h1 { font-size: 21px; }
+    }
+  </style>
+  {% if code_style %}<style>{{ code_style }}</style>{% endif %}
+{% endblock %}
+
+{% block bodyclass %}api-body{% endblock %}
+
+{% block navbar %}
+  <header class="api-topbar">
+    <div class="api-topbar-inner">
+      <a class="api-brand" href="/api/" aria-label="Campus Registry API home">
+        <span class="api-brand-mark">CR</span>
+        <span>Campus Registry<small>Student &amp; Department API</small></span>
+      </a>
+      <div class="api-actions">
+        {% if user.is_authenticated %}
+          {% optional_logout request user csrf_token %}
+        {% else %}
+          {% optional_login request %}
+        {% endif %}
+      </div>
+    </div>
+  </header>
+{% endblock %}
