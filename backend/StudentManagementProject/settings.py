@@ -39,6 +39,20 @@ MIDDLEWARE = [
 ROOT_URLCONF = "StudentManagementProject.urls"
 WSGI_APPLICATION = "StudentManagementProject.wsgi.application"
 
+TEMPLATES = [
+    {
+        "BACKEND": "django.template.backends.django.DjangoTemplates",
+        "DIRS": [],
+        "APP_DIRS": True,
+        "OPTIONS": {
+            "context_processors": [
+                "django.template.context_processors.request",
+                "django.template.context_processors.static",
+            ],
+        },
+    },
+]
+
 # ---------------------------------------------------------------------------
 # Database: MySQL ONLY (SQLite is not permitted by the requirements)
 # ---------------------------------------------------------------------------
