@@ -120,10 +120,10 @@ a:hover { color: var(--navy-700); }
 /* ---- badges ---- */
 .badge { display: inline-flex; align-items: center; gap: 6px; padding: 3px 10px; border-radius: 999px; font-size: .78rem; font-weight: 600; white-space: nowrap; }
 .badge .dot { width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.badge-active { background: var(--teal-100); color: #07645f; }
+.badge-active { background: var(--teal-100); color: #1d684c; }
 .badge-inactive { background: #eceff4; color: #4a5568; }
 .badge-inactive .dot { border-radius: 2px; }
-.badge-graduated { background: var(--blue-100); color: #1a4a99; }
+.badge-graduated { background: var(--blue-100); color: #315e51; }
 .badge-graduated .dot { border-radius: 2px; transform: rotate(45deg); }
 
 /* ---- forms ---- */
